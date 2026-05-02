@@ -2,7 +2,7 @@
 <html>
 
 <head>
-  <title>Kundli Generator</title>
+  <title>🌸 Flower Personality AI</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
@@ -12,9 +12,7 @@
       background: linear-gradient(to bottom, #ffe4f0, #fff);
     }
 
-    h1 {
-      color: purple;
-    }
+    h1 { color: hotpink; }
 
     input {
       padding: 10px;
@@ -27,72 +25,77 @@
 
     button {
       padding: 10px 20px;
-      background: purple;
+      background: hotpink;
       color: white;
       border: none;
       border-radius: 10px;
       cursor: pointer;
     }
 
-    button:hover {
-      background: darkmagenta;
-    }
-
     #result {
       margin-top: 20px;
       font-size: 18px;
-      color: #333;
     }
   </style>
 </head>
 
 <body>
 
-  <h1>🔮 AI Kundli Generator 🔮</h1>
+  <h1>🌸 What Flower Are You? 🌸</h1>
 
   <input id="name" placeholder="Enter your name"><br>
   <input id="dob" type="date"><br>
   <input id="time" type="time"><br>
-  <input id="place" placeholder="Enter your birth place"><br>
+  <input id="place" placeholder="Enter your place"><br>
 
-  <button onclick="generateKundli()">Generate Kundli</button>
+  <button onclick="findFlower()">Find My Flower 🌼</button>
 
-  <p id="result"></p>
+  <div id="result"></div>
 
   <script>
-    function generateKundli() {
-      let name = document.getElementById("name").value;
+    function findFlower() {
+      let name = document.getElementById("name").value.toLowerCase().trim();
       let dob = document.getElementById("dob").value;
       let time = document.getElementById("time").value;
-      let place = document.getElementById("place").value;
+      let place = document.getElementById("place").value.toLowerCase().trim();
 
       let result = document.getElementById("result");
 
       if (!name || !dob || !time || !place) {
-        result.innerHTML = "⚠️ Please fill all details!";
+        result.innerHTML = "⚠️ Fill all details!";
         return;
       }
 
-      let predictions = [
-        "🌟 You will achieve great success soon!",
-        "💰 Financial growth is coming your way!",
-        "❤️ Love life will improve beautifully!",
-        "🚀 A big opportunity is near!",
-        "🧘 Peace and happiness will surround you!"
+      // Create consistent seed
+      let inputString = name + dob + time + place;
+
+      let seed = 0;
+      for (let i = 0; i < inputString.length; i++) {
+        seed += inputString.charCodeAt(i);
+      }
+
+      let flowers = [
+        { name: "Rose 🌹", desc: "You are romantic and passionate." },
+        { name: "Sunflower 🌻", desc: "You are bright and positive." },
+        { name: "Lotus 🪷", desc: "You are calm and strong." },
+        { name: "Tulip 🌷", desc: "You are elegant and kind." },
+        { name: "Daisy 🌼", desc: "You are cheerful and pure." },
+        { name: "Black Rose 🖤🌹", desc: "You are rare and powerful." },
+        { name: "Ghost Orchid 👻🌺", desc: "You are mysterious and unforgettable." },
+        { name: "Fire Lily 🔥🌺", desc: "You are bold and intense." },
+        { name: "Rainbow Rose 🌈🌹", desc: "You are creative and unique." },
+        { name: "Queen of the Night 🌌🌼", desc: "You reveal yourself only to special people." }
       ];
 
-      let randomPrediction = predictions[Math.floor(Math.random() * predictions.length)];
+      let chosen = flowers[seed % flowers.length];
 
       result.innerHTML = `
-        🔮 Kundli for <b>${name}</b> <br><br>
-        📅 DOB: ${dob} <br>
-        ⏰ Time: ${time} <br>
-        📍 Place: ${place} <br><br>
-        ${randomPrediction}
+        🌸 <b>${name}</b>, your flower is:<br><br>
+        <h2>${chosen.name}</h2>
+        <p>${chosen.desc}</p>
       `;
     }
   </script>
 
 </body>
-
 </html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Kundli Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to bottom, #ffe4f0, #fff);
+    }
+
+    h1 {
+      color: purple;
+    }
+
+    input {
+      padding: 10px;
+      margin: 8px;
+      width: 80%;
+      max-width: 300px;
+      border-radius: 10px;
+      border: 1px solid gray;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: purple;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkmagenta;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🔮 AI Kundli Generator 🔮</h1>
+
+  <input id="name" placeholder="Enter your name"><br>
+  <input id="dob" type="date"><br>
+  <input id="time" type="time"><br>
+  <input id="place" placeholder="Enter your birth place"><br>
+
+  <button onclick="generateKundli()">Generate Kundli</button>
+
+  <p id="result"></p>
+
+  <script>
+    function generateKundli() {
+      let name = document.getElementById("name").value;
+      let dob = document.getElementById("dob").value;
+      let time = document.getElementById("time").value;
+      let place = document.getElementById("place").value;
+
+      let result = document.getElementById("result");
+
+      if (!name || !dob || !time || !place) {
+        result.innerHTML = "⚠️ Please fill all details!";
+        return;
+      }
+
+      let predictions = [
+        "🌟 You will achieve great success soon!",
+        "💰 Financial growth is coming your way!",
+        "❤️ Love life will improve beautifully!",
+        "🚀 A big opportunity is near!",
+        "🧘 Peace and happiness will surround you!"
+      ];
+
+      let randomPrediction = predictions[Math.floor(Math.random() * predictions.length)];
+
+      result.innerHTML = `
+        🔮 Kundli for <b>${name}</b> <br><br>
+        📅 DOB: ${dob} <br>
+        ⏰ Time: ${time} <br>
+        📍 Place: ${place} <br><br>
+        ${randomPrediction}
+      `;
+    }
+  </script>
+
+</body>
+
+</html>
